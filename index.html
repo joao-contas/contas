@@ -6,8 +6,8 @@
 <title>EvenJohn</title>
 <meta name="theme-color" content="#d6ecf0">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="ej-192.png">
+<link rel="apple-touch-icon" href="ej-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EvenJohn">
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
@@ -521,7 +521,7 @@ function restoreLost(id,back){const g=groups[id];if(!g)return;const have=new Set
   add.forEach((d,n)=>{d.u=t;g.despesas.push(d);g.log=[{t:t+n,q:'🛟 App',a:'repôs',ti:d.titulo||'',e:d.emoji||'',x:'tinha desaparecido sem ser apagada',i:d.id},...(g.log||[])].slice(0,80)});
   save(g);note('🛟 Repus '+add.length+(add.length>1?' despesas que tinham desaparecido.':' despesa que tinha desaparecido.'),6000)}
 /* ---------- atualiza sozinha quando há versão nova ---------- */
-const APPV='2026-11-28l';
+const APPV='2026-11-28n';
 var updBlk=false;
 function showUpd(){if(updBlk)return;updBlk=true;Object.keys(pend).forEach(flush);const o=document.createElement('div');o.id='updblk';o.innerHTML=`<div class="ub"><div class="ub-i">⬆️</div><h2>Há uma versão nova</h2><p>Para não se perderem despesas, a app só pode ser usada depois de atualizar.</p><button type="button" class="primary" id="ub-go">Atualizar agora</button><small>Demora 2 segundos. Nada do que puseste se perde.</small></div>`;document.body.appendChild(o);
   o.querySelector('#ub-go').onclick=async()=>{o.querySelector('#ub-go').textContent='A atualizar…';try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(e){}setTimeout(()=>location.reload(),600)}}
@@ -1990,7 +1990,7 @@ async function shareAcc(){const g=G(),b=saldos(g),tr=transf(g,b),sc=showCur&&g.t
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('button');if(!t)return;
   if(t.id==='shareacc'){shareAcc();return}
   if(t.id==='histmore'){histAll=!histAll;render();return}
-  if(t.dataset.restore){const g=G();const i=(g.lixo||[]).findIndex(x=>x.id===t.dataset.restore);if(i<0)return;const d=g.lixo[i];g.lixo.splice(i,1);g.despesas.push(d);logH(g,'recuperou',d);save(g);note('Despesa recuperada.',2500)}});
+  if(t.dataset.restore){const g=G();const i=(g.lixo||[]).findIndex(x=>x.id===t.dataset.restore);if(i<0)return;const d={...g.lixo[i],u:Date.now()};g.lixo.splice(i,1);if(g.del)delete g.del[d.id];g.despesas=g.despesas.filter(x=>x.id!==d.id);g.despesas.push(d);logH(g,'recuperou',d);save(g);render();note('Despesa recuperada.',2500)}});
 function logH(g,acao,d,x){const me=meOf(g),quem=me?nome(g,me):'Alguém';const e={t:Date.now(),q:quem,a:acao,ti:d.titulo||''};if(d.total!=null){e.v=d.total;e.m=d.moeda}if(d.emoji)e.e=d.emoji;if(x)e.x=x;if(d.id)e.i=d.id;g.log=[e,...(g.log||[])].slice(0,80)}
 function diffD(g,o,n){const r=[],nm=k=>{const p=g.membros.find(p=>p.id===k);return p?p.nome:'?'},ks=x=>Object.keys(x||{}).filter(k=>x[k]>0);
   if((o.titulo||'')!==(n.titulo||''))r.push('nome “'+o.titulo+'” → “'+n.titulo+'”');
