@@ -1,5 +1,5 @@
 // Guarda a app no telemóvel para abrir mesmo sem rede. Muda a versão para forçar atualização.
-const C = 'contas-v7';
+const C = 'contas-v8';
 const FILES = ['./', './index.html', './config.js', './icon-192.png', './icon-512.png'];
 const LIBS = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
